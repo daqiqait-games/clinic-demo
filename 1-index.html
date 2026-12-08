@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج تصميم موقع عيادة أسنان (عرض) — عيادة البسمة</title>
+<meta name="description" content="نموذج تصميم لعرض خدمة تصميم مواقع عربية: صفحة عيادة أسنان تجريبية. الاسم والعنوان والأرقام والأسعار والتقييمات كلها أمثلة، ومش عيادة حقيقية.">
+<meta name="theme-color" content="#0b4f4d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نموذج تصميم: موقع عيادة أسنان (عرض)">
+<meta property="og:description" content="صفحة تجريبية لعرض تصميم موقع عربي RTL. كل البيانات أمثلة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1a19; --muted:#5c6c6a; --teal:#0b4f4d; --teal2:#0e6e6b;
+  --mint:#d8f3ef; --sand:#fbf8f4; --white:#fff; --line:#e4ecea;
+  --shadow:0 10px 30px rgba(11,79,77,.08); --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  color:var(--ink); background:var(--white); line-height:1.75; font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0 0 .4em;line-height:1.3;font-weight:800;letter-spacing:-.2px}
+h1{font-size:clamp(28px,5.2vw,46px)}
+h2{font-size:clamp(23px,3.4vw,33px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top strip */
+.strip{background:var(--teal);color:#eafaf7;font-size:14px}
+.strip-in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;flex-wrap:wrap}
+.strip-tel{font-weight:700;border-bottom:1px solid rgba(255,255,255,.35)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:38px;height:38px;flex:0 0 38px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt strong{font-size:17px;font-weight:800}
+.brand-txt small{font-size:12px;color:var(--muted)}
+.links{display:flex;gap:22px;margin-inline-start:auto;font-size:15.5px;font-weight:500}
+.links a{color:#31443f;padding-block:6px;border-bottom:2px solid transparent}
+.links a:hover{color:var(--teal);border-bottom-color:var(--mint)}
+.nav-cta{margin-inline-start:6px}
+.menu-btn{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:12px;padding:9px;color:var(--teal);cursor:pointer}
+.menu-btn svg{width:22px;height:22px;display:block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;
+  border:1.5px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 18px rgba(11,79,77,.22)}
+.btn-primary:hover{background:var(--teal2)}
+.btn-ghost{background:#fff;color:var(--teal);border-color:#cfe0dd}
+.btn-ghost:hover{background:#f3faf8}
+.btn-block{width:100%}
+
+/* hero */
+.hero{background:
+  radial-gradient(900px 420px at 88% -10%, #eafaf7 0%, rgba(234,250,247,0) 70%),
+  linear-gradient(180deg,#fbfefd 0%,#ffffff 100%);
+  padding-block:clamp(34px,5vw,64px) clamp(30px,4vw,52px)}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.pill{display:inline-block;background:var(--mint);color:#0a4341;font-weight:700;font-size:14px;
+  padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.hl{color:var(--teal2)}
+.lead{font-size:clamp(16px,2vw,18.5px);color:#41544f;max-width:46ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
+.trust{display:flex;gap:26px;list-style:none;padding:0;margin:0;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.trust b{display:block;color:var(--teal);font-size:21px;line-height:1.2}
+.hero-art{position:relative}
+.art-card{position:relative;background:linear-gradient(160deg,#f2fbf9,#ffffff);border:1px solid var(--line);
+  border-radius:26px;padding:18px;box-shadow:var(--shadow)}
+.art-svg{display:block;width:100%;height:auto}
+.art-badge{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:9px 13px;font-size:13.5px;font-weight:700;box-shadow:0 8px 20px rgba(11,79,77,.12);
+  display:flex;align-items:center;gap:7px}
+.art-badge-1{inset-inline-start:-6px;top:16%}
+.art-badge-2{inset-inline-end:-6px;bottom:14%}
+.dot{width:8px;height:8px;border-radius:50%;background:#12b76a;display:inline-block}
+
+/* sections */
+.section{padding-block:clamp(42px,6vw,76px)}
+.band{background:var(--sand)}
+.eyebrow{color:var(--teal2);font-weight:800;font-size:14px;letter-spacing:.4px;margin-bottom:6px}
+.grid{display:grid;gap:18px;margin-top:26px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.ico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:13px;
+  background:var(--mint);color:var(--teal);margin-bottom:12px}
+.ico svg{width:24px;height:24px;display:block}
+.ico-sm{width:36px;height:36px;border-radius:10px;margin-bottom:10px}
+.ico-sm svg{width:19px;height:19px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.doc{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r);padding:22px}
+.doc p{margin:0;color:var(--muted);font-size:15px}
+.doc-role{color:var(--teal2);font-weight:700;font-size:14px;margin-bottom:6px}
+.doc-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:var(--mint);color:var(--teal);
+  display:grid;place-items:center;font-weight:800;font-size:18px}
+
+/* prices */
+.table-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.prices{width:100%;border-collapse:collapse;font-size:16px;min-width:420px}
+.prices th,.prices td{padding:15px 18px;text-align:start;border-bottom:1px solid var(--line)}
+.prices thead th{background:#f4faf8;color:var(--teal);font-size:14.5px;font-weight:800}
+.prices tbody tr:last-child td{border-bottom:0}
+.prices td:nth-child(2){font-weight:800;color:var(--teal)}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px}
+
+/* quotes */
+.quote{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  border-inline-start:4px solid var(--mint)}
+.quote p{margin:0 0 10px;font-size:16px;color:#2b3b38}
+.quote cite{color:var(--muted);font-size:14px;font-style:normal;font-weight:700}
+
+/* booking */
+.book-in{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.book-list{list-style:none;padding:0;margin:0 0 22px;color:#33453f}
+.book-list li{position:relative;padding-inline-start:26px;margin-bottom:9px}
+.book-list li::before{content:"✓";position:absolute;inset-inline-start:0;color:#0f9d63;font-weight:800}
+.addr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.addr strong{display:block;color:var(--ink);margin-bottom:3px}
+.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:14.5px;font-weight:700;margin-bottom:6px;color:#2c3d39}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+  padding:12px 14px;border:1.5px solid #d9e4e1;border-radius:12px;background:#fcfefd;
+  transition:border-color .15s ease,box-shadow .15s ease}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px rgba(14,110,107,.13);background:#fff}
+.field textarea{resize:vertical;min-height:64px}
+.err{color:#b42318;font-size:14.5px;font-weight:700;margin:0 0 12px}
+.tiny{color:var(--muted);font-size:13px;margin:10px 0 0;text-align:center}
+.ok{margin-top:16px;background:#f0fbf6;border:1px solid #b9ebd3;border-radius:14px;padding:16px}
+.ok strong{color:#0a6b45;display:block;margin-bottom:4px}
+.ok p{font-size:14.5px;color:#2d4a3f;margin:0 0 12px}
+
+/* map */
+.map-card{display:grid;grid-template-columns:1.2fr .8fr;border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;background:#fff}
+.map-card iframe{width:100%;height:340px;border:0;display:block;filter:grayscale(.15)}
+.map-info{padding:26px}
+.map-info p{color:var(--muted);font-size:15.5px}
+.map-sec{padding-block:0 clamp(42px,6vw,70px)}
+
+/* footer */
+.footer{background:var(--teal);color:#dff5f1;padding-block:34px;font-size:14.5px}
+.footer-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.brand-f .brand-txt strong{color:#fff}
+.brand-f .brand-txt small{color:#a9d8d2}
+.footer .tiny{color:#a9d8d2;margin:10px 0 0;max-width:44ch}
+.footer-links{list-style:none;display:flex;gap:20px;padding:0;margin:0;flex-wrap:wrap}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+
+/* mobile action bar */
+.mobile-bar{display:none}
+@media (max-width:900px){
+  .links{display:none}
+  .nav-cta{display:none}
+  .menu-btn{display:block}
+  .links.open{display:flex;position:absolute;inset-inline:0;top:100%;background:#fff;
+    flex-direction:column;padding:14px 20px 18px;gap:4px;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px rgba(11,79,77,.10);font-size:16px}
+  .links.open a{padding-block:11px;border-bottom:1px solid #f0f5f4}
+  .hero-in{grid-template-columns:1fr;gap:26px}
+  .hero-art{max-width:400px;margin-inline:auto;width:100%}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .book-in{grid-template-columns:1fr}
+  .map-card{grid-template-columns:1fr}
+  .map-card iframe{height:260px}
+}
+@media (max-width:760px){
+  body{padding-bottom:66px}
+  .mobile-bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:50;
+    background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(11,79,77,.08)}
+  .mobile-bar a{flex:1;text-align:center;padding:15px 8px;font-weight:800;font-size:15.5px}
+  .mb-call{color:var(--teal);border-inline-end:1px solid var(--line)}
+  .mb-wa{background:var(--teal);color:#fff}
+  .strip{font-size:13px}
+  .trust{gap:18px}
+  .trust b{font-size:18px}
+  .doc{flex-direction:row}
+  .art-badge-1{inset-inline-start:0}
+  .art-badge-2{inset-inline-end:0}
+}
+@media (max-width:400px){
+  .grid-4{grid-template-columns:1fr}
+  .prices{min-width:0;font-size:15px}
+  .prices th,.prices td{padding:12px 10px}
+}
+h2{text-wrap:balance}
+
+/* ---- design-sample notice (this page is a demo, not a real clinic) ---- */
+.sample-note{background:#fff4d6;color:#4a3200;border-bottom:1px solid #f0d9a0;font-size:14.5px;line-height:1.65}
+.sample-note .wrap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:10px 0}
+.sample-note strong{color:#7a4b00;font-size:15px}
+.sample-note span{color:#5d4200;max-width:70ch}
+.tag-sample{display:inline-block;background:#fff4d6;color:#7a4b00;border:1px solid #f0d9a0;
+  border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;margin-inline-start:8px;vertical-align:middle}
+.btn-off{opacity:.7;cursor:default;background:#f2f5f4;color:var(--muted);border-style:dashed}
+.sample-msg{white-space:pre-wrap;background:#f7faf9;border:1px dashed #cfe0dd;border-radius:12px;
+  padding:14px;font-family:inherit;font-size:14.5px;color:#2b3b38;margin:10px 0 0;text-align:start;direction:rtl}
+@media (max-width:760px){
+  .sample-note{font-size:13.5px}
+  .sample-note .wrap{padding:9px 0;gap:4px}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4f4d'/%3E%3Cpath d='M16 7c3 0 5 2 5 5 0 4-1 5-1 8 0 3-1 5-2 5s-1-4-2-4-1 4-2 4-2-2-2-5c0-3-1-4-1-8 0-3 2-5 5-5z' fill='%23d8f3ef'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"نموذج تصميم موقع عيادة أسنان (عرض)","description":"صفحة عرض لخدمة تصميم مواقع عربية RTL. الاسم والعنوان والأرقام والأسعار والتقييمات كلها أمثلة، ومش عيادة حقيقية."}
+</script>
+</head>
+<body>
+
+<div class="sample-note" role="note">
+  <div class="wrap">
+    <strong>نموذج تصميم — مش عيادة حقيقية</strong>
+    <span>الصفحة دي عرض لشغل التصميم. الاسم والعنوان والأرقام والأسعار والتقييمات كلها أمثلة، ومفيش حجز فعلي ولا بيانات بتتسجل.</span>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span>السبت – الخميس · ١٠ ص إلى ٩ م</span>
+    <span class="strip-tel">اتصل: 0100 000 0000 <em>(رقم مثال)</em></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="عيادة البسمة للأسنان">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b4f4d"/><path d="M16 7c3 0 5 2 5 5 0 4-1 5-1 8 0 3-1 5-2 5s-1-4-2-4-1 4-2 4-2-2-2-5c0-3-1-4-1-8 0-3 2-5 5-5z" fill="#d8f3ef"/></svg>
+      <span class="brand-txt"><strong>عيادة البسمة</strong><small>طب وتجميل الأسنان</small></span>
+    </a>
+    <nav class="links" id="links" aria-label="القائمة الرئيسية">
+      <a href="#services">خدماتنا</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#team">الأطباء</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#reviews">آراء المرضى</a>
+      <a href="#book">اتصل بنا</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#book">احجز موعدك</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="pill">نموذج تصميم · عيادة أسنان في المنصورة</p>
+        <h1>ابتسامتك تستحق<br><span class="hl">رعاية تبدأ من أول زيارة</span></h1>
+        <p class="lead">تقويم، زراعة، تبييض، وعلاج عصب بأجهزة حديثة وتعقيم كامل. أسعار واضحة قبل ما تبدأ العلاج، ومواعيد من غير انتظار.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#book">احجز موعدك الآن</a>
+          <span class="btn btn-ghost btn-off" aria-disabled="true">اتصل بالعيادة (مثال)</span>
+        </div>
+        <ul class="trust">
+          <li><b>+12</b> سنة خبرة</li>
+          <li><b>+9000</b> حالة ناجحة</li>
+          <li><b>٤.٩</b> تقييم المرضى</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card">
+          <svg viewBox="0 0 240 240" class="art-svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e9fbf7"/><stop offset="1" stop-color="#bfeee6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="104" fill="url(#g1)"/>
+            <path d="M120 52c26 0 44 17 44 44 0 34-9 44-9 70 0 22-7 36-16 36-8 0-9-30-19-30s-11 30-19 30c-9 0-16-14-16-36 0-26-9-36-9-70 0-27 18-44 44-44z" fill="#fff" stroke="#0b4f4d" stroke-width="3"/>
+            <path d="M96 104c4-9 13-14 24-14s20 5 24 14" fill="none" stroke="#0b4f4d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="art-badge art-badge-1"><span class="dot"></span> أقرب موعد متاح: اليوم ٥ م</div>
+          <div class="art-badge art-badge-2">تعقيم على أعلى مستوى</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <p class="eyebrow">خدماتنا</p>
+      <h2>كل اللي أسنانك محتاجاه في مكان واحد</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.6 0 6.2 2.3 6.2 5.8 0 4.1-1.4 5.3-1.4 8.8 0 2.7-.9 4.3-2.1 4.3-1 0-1.2-3.7-2.7-3.7S10.3 22.1 9.3 22.1c-1.2 0-2.1-1.6-2.1-4.3 0-3.5-1.4-4.7-1.4-8.8C5.8 5.5 8.4 3.2 12 3.2z"/><path d="M8.6 8.4h6.8M8.6 11.6h6.8"/></svg></span>
+          <h3>تقويم الأسنان</h3>
+          <p>تقويم معدني وشفاف للأطفال والكبار، مع خطة علاج ومتابعة شهرية واضحة.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.6h6l-1 3.2H10L9 3.6z"/><path d="M12 6.8v13.6"/><path d="M9.4 10.4h5.2M9.8 13.4h4.4M10.3 16.4h3.4"/></svg></span>
+          <h3>زراعة الأسنان</h3>
+          <p>زراعة فورية بغرسات أصلية وتصوير أشعة رقمي قبل تحديد الخطة.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 4.3 4.3 1.7-4.3 1.7L11 15.5 9.3 11.2 5 9.5l4.3-1.7L11 3.5z"/><path d="M17.5 15l.9 2.2 2.1.8-2.1.8-.9 2.2-.9-2.2-2.1-.8 2.1-.8.9-2.2z"/></svg></span>
+          <h3>تبييض بالليزر</h3>
+          <p>جلسة واحدة، نتيجة ملحوظة من أول مرة، ومن غير حساسية للمينا.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.6 0 6.2 2.3 6.2 5.8 0 4.1-1.4 5.3-1.4 8.8 0 2.7-.9 4.3-2.1 4.3-1 0-1.2-3.7-2.7-3.7S10.3 22.1 9.3 22.1c-1.2 0-2.1-1.6-2.1-4.3 0-3.5-1.4-4.7-1.4-8.8C5.8 5.5 8.4 3.2 12 3.2z"/><path d="M12 7.6v4.2M9.9 9.7h4.2"/></svg></span>
+          <h3>حشو وعلاج عصب</h3>
+          <p>حشو تجميلي بلون السن وعلاج عصب بدون ألم وبنجاح طويل الأمد.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17.5c0-4.4 3.4-7.4 7.5-7.4s7.5 3 7.5 7.4"/><path d="M6.5 17.5c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M4 20.5h16"/></svg></span>
+          <h3>تركيبات وفينير</h3>
+          <p>تركيبات زيركون وفينير بمعمل داخلي، بتجربة قبل التركيب النهائي.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.7 13.6c.8 1.5 1.9 2.3 3.3 2.3s2.5-.8 3.3-2.3"/><path d="M9.4 9.6h.01M14.6 9.6h.01"/></svg></span>
+          <h3>أسنان الأطفال</h3>
+          <p>تعامل هادي مع الأطفال، حشو الألبان، وحماية أسنان دائمة من التسوس.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="why">
+    <div class="wrap">
+      <p class="eyebrow">لماذا نحن</p>
+      <h2>علاج تحس فيه بالفرق من أول زيارة</h2>
+      <div class="grid grid-4">
+        <div class="feat"><span class="ico ico-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.6c0 4.3-2.8 7.6-7 9.2-4.2-1.6-7-4.9-7-9.2V5.6L12 3z"/><path d="M9 12.2l2.1 2.1 4-4.2"/></svg></span><h3>تعقيم كامل</h3><p>أدوات معقمة لكل مريض مع دورة تعقيم موثقة.</p></div>
+        <div class="feat"><span class="ico ico-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.6l-7.4 7.4a2 2 0 01-2.8 0l-6.2-6.2a2 2 0 01-.6-1.4V5a1.4 1.4 0 011.4-1.4h7.4a2 2 0 011.4.6l6.2 6.2a2 2 0 010 2.8z"/><path d="M8.2 8.2h.01"/></svg></span><h3>سعر قبل العلاج</h3><p>تعرف التكلفة والخطة قبل ما نبدأ، من غير مفاجآت.</p></div>
+        <div class="feat"><span class="ico ico-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6V12l3 1.8"/></svg></span><h3>مواعيد بموعد</h3><p>نظام حجز منظم، استنى ٥ دقايق بالكتير.</p></div>
+        <div class="feat"><span class="ico ico-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><h3>أجهزة حديثة</h3><p>أشعة رقمية وكاميرا فحص لرؤية أوضح وعلاج أدق.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <p class="eyebrow">فريق العيادة</p>
+      <h2>أطباء متخصصين في كل تخصص</h2>
+      <div class="grid grid-2">
+        <article class="doc">
+          <div class="doc-avatar" aria-hidden="true">س ع</div>
+          <div>
+            <h3>د. سارة عبد الرحمن</h3>
+            <p class="doc-role">أخصائية تقويم الأسنان — ماجستير جامعة القاهرة</p>
+            <p>١٢ سنة خبرة في تقويم الأطفال والكبار والتقويم الشفاف.</p>
+          </div>
+        </article>
+        <article class="doc">
+          <div class="doc-avatar" aria-hidden="true">أ ش</div>
+          <div>
+            <h3>د. أحمد الشريف</h3>
+            <p class="doc-role">استشاري زراعة وجراحة الفم — زميل الكلية الملكية</p>
+            <p>أكثر من ٢٠٠٠ غرسة ناجحة وجراحات فم وجبهة دقيقة.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="prices">
+    <div class="wrap">
+      <p class="eyebrow">الأسعار</p>
+      <h2>أسعار معلنة، من غير مفاجآت</h2>
+      <p class="tag-sample">أرقام وأسعار أمثلة للعرض</p>
+      <div class="table-wrap">
+        <table class="prices">
+          <caption class="sr">قائمة أسعار الخدمات</caption>
+          <thead><tr><th scope="col">الخدمة</th><th scope="col">يبدأ من</th><th scope="col">المدة</th></tr></thead>
+          <tbody>
+            <tr><td>كشف وتشخيص</td><td>١٥٠ ج.م</td><td>١٥ دقيقة</td></tr>
+            <tr><td>تنظيف جير وتلميع</td><td>٧٠٠ ج.م</td><td>جلسة</td></tr>
+            <tr><td>حشو تجميلي</td><td>٦٠٠ ج.م</td><td>جلسة</td></tr>
+            <tr><td>علاج عصب</td><td>١٥٠٠ ج.م</td><td>جلسة أو جلستين</td></tr>
+            <tr><td>تبييض بالليزر</td><td>٣٥٠٠ ج.م</td><td>جلسة واحدة</td></tr>
+            <tr><td>تقويم أسنان</td><td>١٢٠٠٠ ج.م</td><td>حسب الخطة</td></tr>
+            <tr><td>زراعة سن</td><td>٩٠٠٠ ج.م</td><td>حسب الحالة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">السعر النهائي يتحدد بعد الكشف والأشعة، وتقدر تعرف التكلفة كاملة قبل بدء العلاج.</p>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">آراء المرضى</p>
+      <h2>ناس زينا زيك جربوا العيادة</h2>
+      <p class="tag-sample">تقييمات وأسماء أمثلة، مش مرضى حقيقيين</p>
+      <div class="grid grid-3">
+        <blockquote class="quote"><p>«كنت خايف من علاج العصب، بس الدكتورة شرحتلي كل خطوة والوجع كان صفر.»</p><cite>محمود ع. — المنصورة</cite></blockquote>
+        <blockquote class="quote"><p>«عملت تقويم لبنتي، المتابعة منتظمة والمواعيد مظبوطة والنتيجة بدأت تبان.»</p><cite>هبة س. — طلخا</cite></blockquote>
+        <blockquote class="quote"><p>«الأسعار معروفة من الأول، والتعقيم واضح قدام عيني. حسيت إني في مكان محترم.»</p><cite>أحمد ف. — المنصورة</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="book">
+    <div class="wrap book-in">
+      <div class="book-copy">
+        <p class="eyebrow">احجز</p>
+        <h2>احجز موعدك في دقيقة</h2>
+        <p class="lead">جرّب النموذج: في النسخة الحقيقية بياناتك بتتحول لرسالة واتساب جاهزة للعيادة. هنا للعرض بس — مفيش رسالة بتتبعت ولا بيانات بتتسجل.</p>
+        <ul class="book-list">
+          <li>تأكيد الموعد خلال ساعة في مواعيد العمل</li>
+          <li>الدفع كاش أو فودافون كاش</li>
+          <li>تأجيل أو إلغاء مجاني قبل ٢٤ ساعة</li>
+        </ul>
+        <div class="addr">
+          <strong>العنوان (مثال)</strong>
+          <span>شارع الجمهورية، أمام برج المحكمة، المنصورة — الدور الثالث</span>
+        </div>
+      </div>
+
+      <form class="form" id="bookForm" novalidate>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك" required>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="service">الخدمة المطلوبة</label>
+          <select id="service" name="service">
+            <option>كشف وتشخيص</option>
+            <option>تقويم الأسنان</option>
+            <option>زراعة الأسنان</option>
+            <option>تبييض</option>
+            <option>حشو أو علاج عصب</option>
+            <option>أسنان أطفال</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="day">اليوم المناسب</label>
+          <input id="day" name="day" type="date">
+        </div>
+        <div class="field">
+          <label for="notes">ملاحظات (اختياري)</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="مثال: بحس بألم في الضرس الشمال"></textarea>
+        </div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit">اعرض رسالة الحجز (نموذج)</button>
+        <p class="tiny">النموذج للعرض بس: مفيش رسالة بتتبعت ولا بيانات بتتسجل.</p>
+        <div class="ok" id="ok" hidden>
+          <strong>دي شكل رسالة الحجز في النسخة الحقيقية ✓</strong>
+          <p>النموذج للعرض بس: مفيش رسالة بتتبعت ولا بيانات بتتسجل. في النسخة الحقيقية الرسالة دي بتوصل للعيادة على واتساب.</p>
+          <pre class="sample-msg" id="sampleMsg"></pre>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section map-sec">
+    <div class="wrap">
+      <div class="map-card">
+        <iframe title="موقع العيادة على الخريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=31.35%2C31.02%2C31.42%2C31.07&amp;layer=mapnik&amp;marker=31.0437%2C31.3815" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-info">
+          <h3>إزاي توصلنا <span class="tag-sample">موقع تقريبي للعرض</span></h3>
+          <p>شارع الجمهورية، أمام برج المحكمة، المنصورة، الدقهلية. (عنوان مثال)</p>
+          <p>مواعيد العمل: السبت – الخميس، ١٠ ص – ٩ م. الجمعة مغلق.</p>
+          <a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat=31.0437&amp;mlon=31.3815#map=16/31.0437/31.3815" target="_blank" rel="noopener">افتح في الخريطة</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <div class="brand brand-f">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d8f3ef"/><path d="M16 7c3 0 5 2 5 5 0 4-1 5-1 8 0 3-1 5-2 5s-1-4-2-4-1 4-2 4-2-2-2-5c0-3-1-4-1-8 0-3 2-5 5-5z" fill="#0b4f4d"/></svg>
+        <span class="brand-txt"><strong>عيادة البسمة</strong><small>طب وتجميل الأسنان — المنصورة</small></span>
+      </div>
+      <p class="tiny">تصميم وتطوير: Sherif Elrobie · نموذج توضيحي لعرض خدمة تصميم المواقع.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#prices">الأسعار</a></li>
+      <li><a href="#book">حجز موعد</a></li>
+      <li><span>0100 000 0000 (مثال)</span></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="mb-wa" href="#book">جرّب نموذج الحجز</a>
+</div>
+
+<script>
+/* عيادة البسمة — tiny page script (no dependencies) */
+(function () {
+  "use strict";
+
+  var menuBtn = document.getElementById("menuBtn");
+  var links = document.getElementById("links");
+  if (menuBtn && links) {
+    menuBtn.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        links.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  var day = document.getElementById("day");
+  if (day) {
+    var t = new Date();
+    var iso = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    day.min = iso;
+  }
+
+  var form = document.getElementById("bookForm");
+  if (!form) return;
+  var err = document.getElementById("err");
+  var ok = document.getElementById("ok");
+  var sampleMsg = document.getElementById("sampleMsg");
+
+  function showError(msg) {
+    err.textContent = msg;
+    err.hidden = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.hidden = true;
+
+    var name = form.name.value.trim();
+    var phone = form.phone.value.replace(/[\s\-()]/g, "");
+    var service = form.service.value;
+    var dayVal = form.day.value;
+    var notes = form.notes.value.trim();
+
+    if (name.length < 3) return showError("اكتب اسمك كامل (٣ حروف على الأقل).");
+    if (!/^01[0125][0-9]{8}$/.test(phone)) return showError("رقم الموبايل مش مظبوط. اكتبه ١١ رقم زي 01012345678.");
+    if (dayVal) {
+      var chosen = new Date(dayVal + "T00:00:00");
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (chosen < today) return showError("اختار يوم من النهاردة أو بعده.");
+    }
+
+    // Demo page: never build a share link with the visitor's details.
+    // Show a fixed sample of what the real message would look like.
+    var sample = [
+      "السلام عليكم، عايز أحجز موعد في عيادة البسمة",
+      "الاسم: (اسمك)",
+      "الموبايل: (رقم الموبايل)",
+      "الخدمة: " + service,
+      "اليوم المفضل: (التاريخ اللي تختاره)"
+    ].join("\n");
+
+    if (sampleMsg) sampleMsg.textContent = sample;
+    ok.hidden = false;
+    ok.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+
+</script>
+</body>
+</html>
